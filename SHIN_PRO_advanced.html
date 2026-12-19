@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIN PRO | Շինարարական կառավարման հարթակ</title>
+    <style>
+        :root {
+            --navy: #101c31;
+            --navy2: #192b48;
+            --gold: #d9a441;
+            --bg: #f3f5f8;
+            --card: #fff;
+            --ink: #172235;
+            --muted: #718096;
+            --line: #e4e9f0;
+            --green: #18845b;
+            --red: #bd4545
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Inter, Arial, sans-serif
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer;
+            border: 0;
+            border-radius: 10px;
+            padding: 11px 15px;
+            font-weight: 700;
+            background: var(--navy);
+            color: #fff
+        }
+
+        button:hover {
+            filter: brightness(1.12)
+        }
+
+        button.gold {
+            background: var(--gold);
+            color: #18243a
+        }
+
+        button.light {
+            background: #edf1f6;
+            color: var(--navy)
+        }
+
+        button.danger {
+            background: #faeaea;
+            color: #9e3434
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh
+        }
+
+        aside {
+            background: var(--navy);
+            color: white;
+            padding: 25px 16px;
+            position: sticky;
+            top: 0;
+            height: 100vh
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            padding: 0 12px 28px
+        }
+
+        .brand span {
+            color: var(--gold)
+        }
+
+        .profile {
+            margin: 0 8px 25px;
+            padding: 14px;
+            background: #ffffff12;
+            border-radius: 12px
+        }
+
+        .profile b {
+            display: block
+        }
+
+        .profile small {
+            color: #b8c5d7
+        }
+
+        .navlabel {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: #8191aa;
+            padding: 10px 12px
+        }
+
+        nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #d8e0ec;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 9px;
+            margin: 3px 0;
+            font-size: 14px
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #ffffff18;
+            color: white
+        }
+
+        nav a.active {
+            border-left: 3px solid var(--gold)
+        }
+
+        main {
+            min-width: 0
+        }
+
+        .topbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 5
+        }
+
+        .topbar .crumb {
+            font-size: 14px;
+            color: var(--muted)
+        }
+
+        .topbar strong {
+            color: var(--navy)
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .content {
+            max-width: 1400px;
+            margin: auto;
+            padding: 28px 32px 55px
+        }
+
+        .welcome {
+            background: linear-gradient(115deg, #14243e, #29486c);
+            border-radius: 18px;
+            padding: 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            overflow: hidden
+        }
+
+        .welcome h1 {
+            margin: 0 0 9px;
+            font-size: clamp(25px, 4vw, 36px)
+        }
+
+        .welcome p {
+            color: #d6e0ed;
+            margin: 0;
+            line-height: 1.6;
+            max-width: 650px
+        }
+
+        .welcome .mark {
+            font-size: 74px;
+            opacity: .18
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 12px;
+            margin: 30px 0 15px
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-size: 21px
+        }
+
+        .section-head p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-top: 18px
+        }
+
+        .stat,
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 18px #15243a08
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 13px
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #f7f0e2;
+            display: grid;
+            place-items: center;
+            font-size: 20px
+        }
+
+        .stat small {
+            color: var(--muted);
+            display: block;
+            margin-bottom: 5px
+        }
+
+        .stat strong {
+            font-size: 21px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px
+        }
+
+        .card h3 {
+            margin: 0 0 7px;
+            color: var(--navy);
+            font-size: 17px
+        }
+
+        .sub {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin: 0 0 13px
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 12px 0 6px;
+            color: #526176
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #dbe2eb;
+            border-radius: 9px;
+            background: #fff;
+            color: var(--ink);
+            outline: none
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px #d9a44122
+        }
+
+        .row2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        .result {
+            margin-top: 13px;
+            background: #f2f5f9;
+            padding: 12px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            min-height: 43px
+        }
+
+        .result strong {
+            color: var(--green)
+        }
+
+        .button-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        .tool-card {
+            position: relative
+        }
+
+        .tool-number {
+            position: absolute;
+            right: 17px;
+            top: 17px;
+            color: #c6ced9;
+            font-weight: 900;
+            font-size: 22px
+        }
+
+        .wide {
+            grid-column: span 2
+        }
+
+        .sql-card {
+            border: 1px solid #e7c477;
+            background: #fffdf7
+        }
+
+        .status {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin-top: 10px
+        }
+
+        .table-wrap {
+            overflow-x: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+            font-size: 13px;
+            margin-top: 14px
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 11px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: 700;
+            background: #fafbfd
+        }
+
+        .empty {
+            padding: 24px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .project-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px
+        }
+
+        .project {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 15px;
+            background: #fff
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .pill {
+            font-size: 11px;
+            padding: 5px 8px;
+            border-radius: 20px;
+            background: #e9f5ef;
+            color: var(--green);
+            white-space: nowrap
+        }
+
+        .progress {
+            height: 7px;
+            background: #edf0f4;
+            border-radius: 9px;
+            margin: 12px 0 7px;
+            overflow: hidden
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            background: var(--gold);
+            border-radius: 9px
+        }
+
+        .note {
+            background: #f7f8fa;
+            border-left: 3px solid var(--gold);
+            padding: 13px;
+            border-radius: 8px;
+            color: #657286;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 20px
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .mobile-menu {
+            display: none
+        }
+
+        footer {
+            padding: 22px 32px;
+            color: var(--muted);
+            font-size: 12px;
+            border-top: 1px solid var(--line);
+            background: #fff
+        }
+
+        @media(max-width:1050px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:760px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            aside {
+                height: auto;
+                position: relative;
+                padding: 14px
+            }
+
+            .brand {
+                padding: 0 8px 12px
+            }
+
+            .profile,
+            .navlabel {
+                display: none
+            }
+
+            nav {
+                display: flex;
+                overflow: auto
+            }
+
+            nav a {
+                white-space: nowrap;
+                padding: 9px
+            }
+
+            .topbar {
+                height: 58px;
+                padding: 0 16px
+            }
+
+            .content {
+                padding: 18px 14px 35px
+            }
+
+            .welcome {
+                padding: 23px
+            }
+
+            .welcome .mark {
+                display: none
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .wide {
+                grid-column: auto
+            }
+
+            .project-list {
+                grid-template-columns: 1fr
+            }
+
+            .stats {
+                gap: 9px
+            }
+
+            .stat {
+                padding: 12px
+            }
+
+            .stat strong {
+                font-size: 17px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+        <aside>
+            <div class="brand">SHIN <span>PRO</span></div>
+            <div class="profile"><b>Շինարարական կենտրոն</b><small>Կառավարման վահանակ</small></div>
+            <div class="navlabel">ԳԼԽԱՎՈՐ</div>
+            <nav>
+                <a href="#dashboard" class="active">▦ Վահանակ</a>
+                <a href="#calculators">⌗ Հաշվիչներ</a>
+                <a href="#projects">▤ Նախագծեր</a>
+                <a href="#database">▣ SQL տվյալներ</a>
+                <a href="#guide">ⓘ Օգնություն</a>
+            </nav>
+        </aside>
+        <main>
+            <div class="topbar">
+                <div class="crumb"><strong>SHIN PRO</strong> / Կառավարման համակարգ</div>
+                <div class="top-actions"><span style="font-size:12px;color:#718096">Հայերեն · ՀՀ դրամ</span><button
+                        class="light" onclick="window.print()">Տպել</button></div>
+            </div>
+            <div class="content">
+                <section class="welcome" id="dashboard">
+                    <div>
+                        <h1>Բարի գալուստ SHIN PRO</h1>
+                        <p>Շինարարական աշխատանքների նախնական հաշվարկներ, նախագծերի կազմակերպում և հաշվարկների պահպանում՝
+                            մեկ հարթակում։</p>
+                    </div>
+                    <div class="mark">⌂</div>
+                </section>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-icon">▦</div>
+                        <div><small>Պահպանված հաշվարկներ</small><strong id="statCount">0</strong></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon">⌂</div>
+                        <div><small>Նախագծեր</small><strong id="statProjects">2</strong></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon">▤</div>
+                        <div><small>Վերջին հաշվարկը</small><strong id="statLast" style="font-size:14px">—</strong></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon">◷</div>
+                        <div><small>Համակարգի վիճակ</small><strong id="statDb" style="font-size:14px">Բեռնում…</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-head" id="calculators">
+                    <div>
+                        <h2>Շինարարական հաշվիչներ</h2>
+                        <p>Մուտքագրեք տվյալները և պահպանեք արդյունքը SQL բազայում։</p>
+                    </div>
+                </div>
+                <div class="grid">
+                    <section class="card tool-card"><span class="tool-number">01</span>
+                        <h3>Բետոնի ծավալ</h3>
+                        <p class="sub">Ուղղանկյուն հիմքի կամ սալի ծավալի նախնական հաշվարկ։</p>
+                        <div class="row2">
+                            <div><label>Երկարություն (մ)</label><input id="cl" type="number" min="0" step=".01"
+                                    placeholder="10"></div>
+                            <div><label>Լայնություն (մ)</label><input id="cw" type="number" min="0" step=".01"
+                                    placeholder="8"></div>
+                        </div>
+                        <label>Բարձրություն / հաստություն (մ)</label><input id="ch" type="number" min="0" step=".01"
+                            placeholder="0.4">
+                        <button onclick="concrete()">Հաշվել ծավալը</button>
+                        <div class="result" id="cr">Արդյունքը՝ այստեղ</div>
+                    </section>
+                    <section class="card tool-card"><span class="tool-number">02</span>
+                        <h3>Բետոնի արժեք</h3>
+                        <p class="sub">Ծավալի և մեկ խորանարդ մետրի գնի հիման վրա։</p>
+                        <label>Բետոնի ծավալ (մ³)</label><input id="pv" type="number" min="0" step=".01"
+                            placeholder="12">
+                        <label>Գին՝ 1 մ³-ի համար (դրամ)</label><input id="pp" type="number" min="0" step="1"
+                            placeholder="35000">
+                        <button onclick="price()">Հաշվել արժեքը</button>
+                        <div class="result" id="pr">Արդյունքը՝ այստեղ</div>
+                    </section>
+                    <section class="card tool-card"><span class="tool-number">03</span>
+                        <h3>Աշխատանքի արժեք</h3>
+                        <p class="sub">Աշխատանքի արժեքի նախնական հաշվարկ՝ ըստ ծավալի։</p>
+                        <label>Աշխատանքի ծավալ (մ³)</label><input id="wv" type="number" min="0" step=".01"
+                            placeholder="12">
+                        <label>Գին՝ 1 մ³-ի համար (դրամ)</label><input id="wp" type="number" min="0" step="1"
+                            placeholder="12000">
+                        <button onclick="work()">Հաշվել աշխատանքը</button>
+                        <div class="result" id="wr">Արդյունքը՝ այստեղ</div>
+                    </section>
+                    <section class="card tool-card"><span class="tool-number">04</span>
+                        <h3>Ամրանների արժեք</h3>
+                        <p class="sub">Նախագծից հայտնի ընդհանուր քաշի և մեկ տոննայի գնի հաշվարկ։</p>
+                        <label>Ամրանների քաշ (կգ)</label><input id="rv" type="number" min="0" step=".1"
+                            placeholder="850">
+                        <label>Գին՝ 1 տոննայի համար (դրամ)</label><input id="rp" type="number" min="0" step="1"
+                            placeholder="420000">
+                        <button onclick="rebar()">Հաշվել արժեքը</button>
+                        <div class="result" id="rr">Արդյունքը՝ այստեղ</div>
+                    </section>
+                    <section class="card tool-card"><span class="tool-number">05</span>
+                        <h3>Ծախսերի ընդհանուր գումար</h3>
+                        <p class="sub">Միավորեք նյութերի և աշխատանքի առանձին ծախսերը։</p>
+                        <label>Նյութերի արժեք (դրամ)</label><input id="mv" type="number" min="0" step="1"
+                            placeholder="500000">
+                        <label>Աշխատանքի արժեք (դրամ)</label><input id="lv" type="number" min="0" step="1"
+                            placeholder="180000">
+                        <button onclick="total()">Հաշվել ընդհանուր ծախսը</button>
+                        <div class="result" id="tr">Արդյունքը՝ այստեղ</div>
+                    </section>
+                    <section class="card sql-card">
+                        <h3>💾 Պահպանել հաշվարկը SQL-ում</h3>
+                        <p class="sub">Հաշվարկ կատարելուց հետո սեղմեք կոճակը՝ արդյունքը պատմության մեջ պահելու համար։
+                        </p>
+                        <button class="gold" style="width:100%" onclick="saveSql()">ՊԱՀՊԱՆԵԼ ՎԵՐՋԻՆ ՀԱՇՎԱՐԿԸ</button>
+                        <div class="status" id="sqlStatus">SQLite բազան բեռնվում է…</div>
+                    </section>
+                </div>
+
+                <div class="section-head" id="projects">
+                    <div>
+                        <h2>Նախագծերի օրինակներ</h2>
+                        <p>Օրինակային քարտեր՝ նախագծերի բաժնի կառուցվածքը ցույց տալու համար։</p>
+                    </div><button class="light"
+                        onclick="alert('Նախագծերի լրիվ կառավարումը կլինի հաջորդ տարբերակում։')">+ Նոր նախագիծ</button>
+                </div>
+                <div class="project-list">
+                    <div class="project">
+                        <div class="project-top">
+                            <div><b>Բնակելի տուն</b>
+                                <div class="sub">Հիմքի աշխատանքների պլանավորում</div>
+                            </div><span class="pill">Օրինակ</span>
+                        </div>
+                        <div class="progress"><span style="width:35%"></span></div><small class="sub">Առաջընթացի
+                            ցուցադրական նշում՝ 35%</small>
+                    </div>
+                    <div class="project">
+                        <div class="project-top">
+                            <div><b>Ավտոտնակ</b>
+                                <div class="sub">Բետոնի և նյութերի հաշվարկ</div>
+                            </div><span class="pill">Օրինակ</span>
+                        </div>
+                        <div class="progress"><span style="width:65%"></span></div><small class="sub">Առաջընթացի
+                            ցուցադրական նշում՝ 65%</small>
+                    </div>
+                </div>
+
+                <div class="section-head" id="database">
+                    <div>
+                        <h2>SQL հաշվարկների պատմություն</h2>
+                        <p>Տվյալները պահպանվում են այս բրաուզերում։</p>
+                    </div>
+                </div>
+                <section class="card">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+                        <b>Պահպանված գրառումներ</b>
+                        <div class="button-row" style="margin:0"><button class="light"
+                                onclick="history()">Թարմացնել</button><button class="danger" onclick="clearSql()">Մաքրել
+                                պատմությունը</button></div>
+                    </div>
+                    <div class="table-wrap" id="historyBox">
+                        <div class="empty">Բեռնում…</div>
+                    </div>
+                </section>
+                <div class="section-head" id="guide">
+                    <div>
+                        <h2>Օգտագործման ուղեցույց</h2>
+                        <p>Կարևոր տեղեկություններ հաշվարկների ճիշտ կիրառման համար։</p>
+                    </div>
+                </div>
+                <section class="card">
+                    <h3>Ինչպե՞ս աշխատել SHIN PRO-ով</h3>
+                    <ol style="font-size:13px;line-height:1.9;color:#617086;padding-left:20px">
+                        <li>Ընտրեք անհրաժեշտ հաշվիչը և մուտքագրեք չափերը կամ գները։</li>
+                        <li>Սեղմեք հաշվարկի կոճակը՝ արդյունքը տեսնելու համար։</li>
+                        <li>Սեղմեք «Պահպանել վերջին հաշվարկը», որպեսզի այն ավելացվի SQL պատմության մեջ։</li>
+                        <li>Պատմության բաժնում կարող եք տեսնել պահպանված գրառումները և մաքրել դրանք։</li>
+                    </ol>
+                    <div class="note">Անվտանգության նշում․ այս կայքի հաշվիչները ուսումնական և նախնական գնահատման համար
+                        են։ Հիմքի չափերը, ամրանների տրամագծերը և դասավորությունը, բետոնի դասը և կառուցվածքային
+                        լուծումները պետք է վերցվեն հաստատված նախագծից և ստուգվեն որակավորված ինժեների կողմից։ Նախագծից
+                        դուրս մի որոշեք նյութերի քանակը միայն այս հաշվիչներով։</div>
+                </section>
+            </div>
+            <footer>SHIN PRO · Նախնական հաշվարկների հարթակ · Տվյալների բազա՝ SQLite (բրաուզերում)</footer>
+        </main>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+    <script>
+        let db = null, last = null;
+        const money = n => Number(n).toLocaleString('hy-AM', { maximumFractionDigits: 2 }) + ' դրամ';
+        function val(id) { return Number(document.getElementById(id).value) }
+        function out(id, t) { document.getElementById(id).textContent = t }
+        function setLast(type, details, result) { last = { type, details, result }; document.getElementById('statLast').textContent = type }
+        function concrete() { let a = val('cl'), b = val('cw'), c = val('ch'); if (!(a > 0 && b > 0 && c > 0)) { out('cr', 'Լրացրեք բոլոր չափերը ճիշտ։'); return } let v = a * b * c; out('cr', 'Ծավալը՝ ' + v.toFixed(2) + ' մ³'); setLast('Բետոնի ծավալ', `${a} × ${b} × ${c} մ`, v.toFixed(2) + ' մ³') }
+        function price() { let a = val('pv'), b = val('pp'); if (!(a > 0 && b > 0)) { out('pr', 'Լրացրեք ծավալն ու գինը։'); return } let t = a * b; out('pr', 'Ընդհանուր՝ ' + money(t)); setLast('Բետոնի արժեք', `${a} մ³ × ${money(b)}`, money(t)) }
+        function work() { let a = val('wv'), b = val('wp'); if (!(a > 0 && b > 0)) { out('wr', 'Լրացրեք ծավալն ու գինը։'); return } let t = a * b; out('wr', 'Աշխատանք՝ ' + money(t)); setLast('Աշխատանքի արժեք', `${a} մ³ × ${money(b)}`, money(t)) }
+        function rebar() { let a = val('rv'), b = val('rp'); if (!(a > 0 && b > 0)) { out('rr', 'Լրացրեք քաշն ու գինը։'); return } let t = a / 1000 * b; out('rr', 'Ամրանների արժեք՝ ' + money(t)); setLast('Ամրանների արժեք', `${a} կգ × ${money(b)} / տ`, money(t)) }
+        function total() { let a = val('mv'), b = val('lv'); if (!(a > 0 || b > 0)) { out('tr', 'Մուտքագրեք առնվազն մեկ արժեք։'); return } let t = a + b; out('tr', 'Ընդհանուր ծախս՝ ' + money(t)); setLast('Ընդհանուր ծախս', `Նյութեր՝ ${money(a)}, աշխատանք՝ ${money(b)}`, money(t)) }
+        async function init() {
+            const st = document.getElementById('sqlStatus');
+            try {
+                if (typeof initSqlJs !== 'function') throw new Error('SQLite գրադարանը չի բեռնվել։ Ստուգեք ինտերնետ կապը։');
+                const SQL = await initSqlJs({ locateFile: f => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${f}` });
+                const saved = localStorage.getItem('shinpro_pro_db');
+                db = saved ? new SQL.Database(Uint8Array.from(atob(saved), c => c.charCodeAt(0))) : new SQL.Database();
+                db.run('CREATE TABLE IF NOT EXISTS calculations(id INTEGER PRIMARY KEY AUTOINCREMENT,type TEXT,details TEXT,result TEXT,created_at TEXT)');
+                st.textContent = 'SQLite-ը միացված է․ կարող եք պահպանել հաշվարկները։'; document.getElementById('statDb').textContent = 'Միացված է'; history();
+            } catch (e) { st.textContent = 'SQL-ի սխալ՝ ' + e.message; document.getElementById('statDb').textContent = 'Սխալ' }
+        }
+        function persist() { let a = db.export(), s = ''; a.forEach(x => s += String.fromCharCode(x)); localStorage.setItem('shinpro_pro_db', btoa(s)) }
+        function saveSql() {
+            if (!db) { alert('SQL բազան դեռ պատրաստ չէ։'); return } if (!last) { alert('Նախ կատարեք որևէ հաշվարկ։'); return }
+            try { let q = db.prepare('INSERT INTO calculations(type,details,result,created_at) VALUES(?,?,?,?)'); q.run([last.type, last.details, last.result, new Date().toLocaleString('hy-AM')]); q.free(); persist(); history(); out('sqlStatus', '✓ Հաշվարկը հաջողությամբ պահպանվեց SQL-ում։') } catch (e) { out('sqlStatus', 'Պահպանման սխալ՝ ' + e.message) }
+        }
+        function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+        function history() {
+            if (!db) return; let r = db.exec('SELECT id,type,details,result,created_at FROM calculations ORDER BY id DESC'), box = document.getElementById('historyBox'), count = 0;
+            if (r.length) count = r[0].values.length; document.getElementById('statCount').textContent = count;
+            if (!count) { box.innerHTML = '<div class="empty">Պահպանված հաշվարկներ դեռ չկան։</div>'; return }
+            let rows = r[0].values.map(x => `<tr><td>${x[0]}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td><b>${esc(x[3])}</b></td><td>${esc(x[4])}</td></tr>`).join('');
+            box.innerHTML = '<table><thead><tr><th>№</th><th>Հաշվարկ</th><th>Մուտքային տվյալներ</th><th>Արդյունք</th><th>Ամսաթիվ</th></tr></thead><tbody>' + rows + '</tbody></table>'
+        }
+        function clearSql() { if (!db) return; if (!confirm('Ջնջե՞լ բոլոր պահպանված հաշվարկները։')) return; db.run('DELETE FROM calculations'); persist(); history(); out('sqlStatus', 'Պատմությունը մաքրվեց։') }
+        init();
+    </script>
+</body>
+
+</html>
